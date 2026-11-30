@@ -1,0 +1,19 @@
+[Unit]
+Description=ROS 2 crack detection and ESP32 UART bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=robot
+WorkingDirectory=/home/robot/ros2_ws
+Environment=ROS_DOMAIN_ID=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/robot/ros2_ws/install/setup.bash && exec ros2 launch crack_detector crack_detection.launch.py'
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

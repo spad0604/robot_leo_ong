@@ -40,5 +40,20 @@ def generate_launch_description():
                     }
                 ],
             ),
+            Node(
+                package="crack_detector",
+                executable="robot_bridge",
+                name="robot_bridge",
+                output="screen",
+                parameters=[
+                    {
+                        "serial_port": "/dev/serial0",
+                        "baud_rate": 115200,
+                        "data_dir": "~/robot_data",
+                        "image_topic": "/camera/image_raw",
+                        "detections_topic": "/crack_detector/detections",
+                    }
+                ],
+            ),
         ]
     )

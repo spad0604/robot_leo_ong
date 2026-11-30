@@ -23,6 +23,7 @@ setup(
         "console_scripts": [
             "crack_detector = crack_detector.detector_node:main",
             "rpicam_camera = crack_detector.rpicam_camera_node:main",
+            "robot_bridge = crack_detector.robot_bridge_node:main",
         ],
     },
 )
